@@ -1,6 +1,6 @@
 {
   "name": "pi-ask-tool",
-  "sentence": "A Pi agent extension that asks the owner one genuine question through Pi's built-in UI.",
+  "sentence": "A Pi extension that lets an agent ask the user one question mid-task.",
   "tag": "TYPESCRIPT · PI EXTENSION",
   "terminal": [
     "$ node docs/demo/ask.mjs",
@@ -8,5 +8,9 @@
     "answer: false",
     "cancelled"
   ],
-  "flow": ["question + options?", "select / confirm / input", "answer: value"]
+  "flow": [
+    "question + options?",
+    "select / confirm / input",
+    "answer: value"
+  ]
 }
