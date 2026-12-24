@@ -14,8 +14,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.light.svg" width="760" alt="A Pi agent calls ask mid-task; the user picks an option, answers yes or no, or types; the answer returns as text. Without a UI it returns a no-UI result instead of hanging">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.light.png" width="560" alt="The agent needs a decision in the middle of its task. You pick one of 2 to 6 choices, answer yes or no, or type; the answer goes back to the agent as text. Without a screen the agent is told to decide and say what it assumed.">
   </picture>
 </p>
 
@@ -23,7 +23,7 @@
 
 - **Three kinds:** pick one option, yes or no, or type an answer.
 - **The answer comes back as text** the agent can act on.
-- **Safe without a screen:** in a headless run it returns a no-UI result instead of hanging.
+- **Safe without a screen:** in a headless run it does not hang; the agent is told to decide by itself and say what it assumed.
 
 ## Install
 
@@ -67,23 +67,6 @@ where the agent has no terminal of its own. `ask` uses Pi's built-in
 returns the owner's exact answer as text, and degrades to an explicit fallback
 string when no dialog-capable UI is attached.
 
-```mermaid
-flowchart TD
-    A[ask tool called with question] --> B{kind given?}
-    B -- no, options present --> C[select dialog]
-    B -- no options --> D[input dialog]
-    B -- select --> C
-    B -- confirm --> E[confirm dialog]
-    B -- input --> D
-    C --> F{dismissed?}
-    D --> F
-    E --> G[answer: true / false]
-    F -- answered --> H[answer: value]
-    F -- dismissed --> I[cancelled]
-```
-
-The diagram source is `docs/diagrams/ask.mmd`.
-
 ## Reference
 
 | Parameter | Type | Purpose |
@@ -107,7 +90,7 @@ It never asks permission to perform work already assigned.
 ## Limits
 
 - Runs only as a Pi extension: it calls `ctx.ui` provided by the Pi runtime.
-- A selection holds 2–6 options; that bound comes from Pi's UI.
+- A selection holds 2–6 options; the tool's own parameter schema sets that bound.
 - Dialogs have no tool-level timeout. A dismissed dialog returns `cancelled`.
 - The `confirm` call passes an empty detail string to `ctx.ui.confirm`.
 

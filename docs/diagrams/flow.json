@@ -1,0 +1,62 @@
+{
+ "out": "flow{ko}.{theme}",
+ "width": 560,
+ "accent": ["#1D4ED8", "#9BB8FF"],
+ "stack": [
+  {
+   "box": ["The agent needs a decision", "에이전트가 결정할 일을 만남"],
+   "note": ["in the middle of its task", "맡은 일을 하는 도중에"],
+   "look": "accent"
+  },
+  {
+   "cols": [
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Pick one", "고르기"],
+      "note": ["2 to 6 choices", "2~6개 중 하나"]
+     },
+     {
+      "arrow": ""
+     }
+    ],
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Yes or no", "예 / 아니요"],
+      "note": ["one question", "질문 하나에"]
+     },
+     {
+      "arrow": ""
+     }
+    ],
+    [
+     {
+      "arrow": ""
+     },
+     {
+      "box": ["Type it", "직접 쓰기"],
+      "note": ["your own words", "내 말로"]
+     },
+     {
+      "arrow": ""
+     }
+    ]
+   ]
+  },
+  {
+   "box": ["Your answer", "사용자의 답"],
+   "note": ["goes back to the agent as text", "글로 에이전트에게 돌아감"],
+   "look": "soft"
+  },
+  {
+   "box": ["No screen to ask on?", "물어볼 화면이 없으면"],
+   "note": ["the agent is told to decide\nand say what it assumed", "스스로 정하고 무엇을 가정했는지\n밝히라고 알려 줌"],
+   "look": "dashed"
+  }
+ ]
+}

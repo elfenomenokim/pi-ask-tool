@@ -25,7 +25,7 @@ Goal: Pi can call an `ask` tool that opens a dialog for the user. Run these step
 - `index.ts` — the whole tool: one Pi extension registering the `ask` tool.
 - `tests/ask-tool.test.mjs` — the suite; synthetic UI only, no Pi runtime needed.
 - `docs/demo/ask.mjs` — the demo behind the README quick start; canned answers only.
-- `docs/diagrams/ask.mmd`, `ask.ko.mmd` — the flow diagram sources.
+- `docs/diagrams/flow.json` — the words and boxes of the README picture; the PNG and SVG files are drawn from it.
 
 ## Build and test
 

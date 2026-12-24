@@ -14,8 +14,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.light.svg" width="760" alt="Pi 에이전트가 작업 중 ask를 호출하면 선택, 예/아니오, 직접 입력 중 하나로 묻고 답이 글로 돌아감. 화면이 없으면 멈추지 않고 화면 없음을 돌려줌">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.light.png" width="560" alt="에이전트가 일하다가 결정할 일을 만나면 묻습니다. 사용자는 2~6개 중 하나를 고르거나, 예/아니요로 답하거나, 직접 씁니다. 답은 글로 에이전트에게 돌아갑니다. 물어볼 화면이 없으면 스스로 정하고 무엇을 가정했는지 밝히라고 알려 줍니다.">
   </picture>
 </p>
 
@@ -23,7 +23,7 @@
 
 - **세 가지 방식:** 선택지 중 하나 고르기, 예/아니오, 직접 입력.
 - **답은 글로 돌아갑니다:** 에이전트가 받은 답을 그대로 이어서 씁니다.
-- **화면이 없을 때도 안전:** 헤드리스로 돌 때는 멈춰서 기다리지 않고 "화면 없음"을 돌려줍니다.
+- **화면이 없을 때도 안전:** 헤드리스로 돌 때는 멈춰서 기다리지 않습니다. 에이전트에게 스스로 정하고 무엇을 가정했는지 밝히라고 알려 줍니다.
 
 ## 설치
 
@@ -65,23 +65,6 @@ cancelled
 `ctx.ui.select` / `confirm` / `input` 대화상자를 쓰고, 소유자의 답변을 그대로
 텍스트로 돌려줍니다. 대화상자를 띄울 UI가 없으면 정해진 대체 문구를 돌려줍니다.
 
-```mermaid
-flowchart TD
-    A[ask 도구 호출, 질문 전달] --> B{kind 지정?}
-    B -- 없음, options 있음 --> C[선택 대화상자]
-    B -- options 없음 --> D[입력 대화상자]
-    B -- select --> C
-    B -- confirm --> E[확인 대화상자]
-    B -- input --> D
-    C --> F{닫힘?}
-    D --> F
-    E --> G[answer: true / false]
-    F -- 답변 --> H[answer: 값]
-    F -- 닫힘 --> I[cancelled]
-```
-
-그림 원본은 `docs/diagrams/ask.ko.mmd`입니다.
-
 ## 참고
 
 | 매개변수 | 종류 | 용도 |
@@ -105,7 +88,7 @@ flowchart TD
 ## 한계
 
 - Pi 확장으로만 돕니다. Pi 런타임이 주는 `ctx.ui`를 호출합니다.
-- 선택지는 2–6개입니다. Pi UI의 상한입니다.
+- 선택지는 2–6개입니다. 이 도구의 매개변수 형식이 정한 범위입니다.
 - 대화상자에 도구 차원의 시간 제한은 없습니다. 닫으면 `cancelled`을 돌려줍니다.
 - `confirm` 호출은 `ctx.ui.confirm`에 빈 상세 문자열을 넘깁니다.
 
