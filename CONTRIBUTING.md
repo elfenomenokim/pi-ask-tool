@@ -21,7 +21,7 @@ npm test
 ```
 
 `npm test` runs the suite with a synthetic UI; no Pi runtime is needed. Node 22.18 or newer is
-required. `typebox` is the only dependency. There is no build step.
+required. `typebox` is the only package the tool imports; Pi provides it. There is no build step.
 
 ## What a good patch has
 

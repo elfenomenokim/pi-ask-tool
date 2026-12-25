@@ -1,14 +1,16 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/logo.svg" width="96" height="96" alt="A speech bubble with lines of text">
+<img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/logo.svg" width="96" height="96" alt="pi-ask-tool logo">
 
 # pi-ask-tool
 
-[한국어](README.ko.md) · TypeScript · Pi extension
+**Let your Pi agent ask you instead of guessing.**
 
+[한국어](https://github.com/elfenomenokim/pi-ask-tool/blob/main/README.ko.md) · [Install](#install) · [First use](#first-use) · [Reference](https://github.com/elfenomenokim/pi-ask-tool/blob/main/docs/reference.md)
+
+[![npm](https://img.shields.io/npm/v/pi-ask-tool?label=npm)](https://www.npmjs.com/package/pi-ask-tool)
+[![tests](https://github.com/elfenomenokim/pi-ask-tool/actions/workflows/tests.yml/badge.svg)](https://github.com/elfenomenokim/pi-ask-tool/actions/workflows/tests.yml)
 [![license](https://img.shields.io/github/license/elfenomenokim/pi-ask-tool)](https://github.com/elfenomenokim/pi-ask-tool/blob/main/LICENSE)
-
-[Install](#install) · [Quick start](#quick-start) · [Why](#why)
 
 </div>
 
@@ -19,86 +21,51 @@
   </picture>
 </p>
 
-**A Pi extension that lets an agent ask the user one question mid-task.** Pi ships the dialog primitives (select, confirm, input) but no tool an agent can call to ask; this extension is that tool.
+A coding agent in the middle of a task can reach a choice only you can make. [Pi](https://pi.dev) has the dialog boxes for this, but no tool turned on that the agent can call. This small extension adds one, called `ask`.
 
-- **Three kinds:** pick one option, yes or no, or type an answer.
-- **The answer comes back as text** the agent can act on.
-- **Safe without a screen:** in a headless run it does not hang; the agent is told to decide by itself and say what it assumed.
+Use it to:
+
+- pick between two to six options the agent lays out, such as which database to use
+- answer yes or no before the agent goes one way or the other
+- type something only you know, such as a release name
+
+## Why use it
+
+- **The answer goes straight back.** The agent gets `answer: postgres` and carries on with the same task.
+- **It does not hang without a screen.** In `pi -p` or a background worker, the agent is told to decide and say what it assumed.
+- **It works in Pi's terminal and RPC modes,** because it uses Pi's standard dialogs.
+- **You can read all of it.** It is one short file, [`index.ts`](https://github.com/elfenomenokim/pi-ask-tool/blob/main/index.ts).
+
+For several questions at once, multiple selection or longer option descriptions, [another extension fits better](https://github.com/elfenomenokim/pi-ask-tool/blob/main/docs/reference.md#other-ask-tools).
 
 ## Install
+
+You need [Pi](https://pi.dev) and Node.js 22.18 or newer.
 
 ```sh
 pi install npm:pi-ask-tool
 ```
 
-Or copy the single file:
+## First use
 
-```sh
-git clone https://github.com/elfenomenokim/pi-ask-tool
-mkdir -p ~/.pi/agent/extensions/ask-tool
-cp pi-ask-tool/index.ts ~/.pi/agent/extensions/ask-tool/index.ts
-```
+1. Start `pi` in any folder. If this is your first time, run `/login` to connect a model.
+2. Type: `Use the ask tool to ask me whether to continue, yes or no.`
+3. A list opens under the message. Move with the arrow keys and press Enter.
+4. The tool line shows `answer: yes` or `answer: no`, and the agent goes on from there.
 
-Node 22.18 or newer and the `typebox` package are required; `pi install` fetches
-`typebox`, and Pi provides it at runtime for the copied file. Tested on macOS (Apple Silicon) with Node 22.23.5.
+The model decides when to call `ask` on its own. It is told to use it only for a choice the task cannot settle, so most tasks will not show a dialog. To get one, say "ask me before you decide".
 
-## Quick start
+## Before you use it
 
-```console
-$ node docs/demo/ask.mjs
-answer: codex
-answer: false
-answer: pi-ask-tool 0.1.0
-no one to ask; proceed with your best judgment and say which assumption you made
-cancelled
-```
+- It asks a question. It is not a permission gate: the agent can run commands without calling it.
+- A dialog waits until you answer. There is no time limit and no default.
+- Pressing Escape on a yes/no question counts as **no**. On a list or a text box it returns `cancelled`.
+- To remove it: `pi remove npm:pi-ask-tool`.
 
-Each line is one call: a choice from `['cc', 'codex']` answered `codex`; a confirm
-declined (`answer: false`); a free-text answer; the same choice with no
-dialog-capable UI, which returns a fallback instead of asking; and a dismissed
-dialog, which returns `cancelled`.
+[Changelog](https://github.com/elfenomenokim/pi-ask-tool/blob/main/CHANGELOG.md) · [Contributing](https://github.com/elfenomenokim/pi-ask-tool/blob/main/CONTRIBUTING.md) · [Security](https://github.com/elfenomenokim/pi-ask-tool/blob/main/SECURITY.md) · [Report a problem](https://github.com/elfenomenokim/pi-ask-tool/issues/new/choose)
 
-## Why
+---
 
-Terminal prompters already exist: [gum](https://github.com/charmbracelet/gum),
-`dialog` and `whiptail` ask through stdin/stdout. They do not work inside Pi,
-where the agent has no terminal of its own. `ask` uses Pi's built-in
-`ctx.ui.select` / `confirm` / `input` dialogs instead of spawning a subprocess,
-returns the owner's exact answer as text, and degrades to an explicit fallback
-string when no dialog-capable UI is attached.
+If it stopped your agent guessing wrong, a [star](https://github.com/elfenomenokim/pi-ask-tool) helps other Pi users find it.
 
-## Reference
-
-| Parameter | Type | Purpose |
-|---|---|---|
-| `question` | string, required | The question shown to the owner |
-| `options` | 2–6 strings, optional | Choices for a selection |
-| `kind` | `select`, `confirm` or `input`, optional | Dialog to use; defaults to `select` when `options` exist, otherwise `input` |
-
-Return values (`content[0].text`):
-
-| Call | Returns |
-|---|---|
-| Answered select or input | `answer: <value>` |
-| Answered confirm | `answer: true` or `answer: false` |
-| Dismissed select or input | `cancelled` |
-| No dialog-capable UI (`hasUI` false) | `no one to ask; proceed with your best judgment and say which assumption you made` |
-
-Use it only for a choice the assigned task cannot settle from available context.
-It never asks permission to perform work already assigned.
-
-## Limits
-
-- Runs only as a Pi extension: it calls `ctx.ui` provided by the Pi runtime.
-- A selection holds 2–6 options; the tool's own parameter schema sets that bound.
-- Dialogs have no tool-level timeout. A dismissed dialog returns `cancelled`.
-- The `confirm` call passes an empty detail string to `ctx.ui.confirm`.
-
-## Contributing
-
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
-the check that matters: run the suite and show its result.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+[MIT License](https://github.com/elfenomenokim/pi-ask-tool/blob/main/LICENSE)

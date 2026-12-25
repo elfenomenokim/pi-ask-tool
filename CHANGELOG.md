@@ -3,7 +3,18 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses `MAJOR.MINOR.PATCH`.
 
-## [Unreleased]
+## [0.1.2] - 2026-12-26
+
+### Fixed
+
+- Pi 1.12.0 warned on every run that `typebox` must be a peer dependency. It is now one.
+- A dialog stayed open when the run was aborted. It now closes and the tool returns `cancelled`.
+- `kind: "select"` without options opened an empty list. It now opens a text box.
+
+### Changed
+
+- The READMEs are shorter. Parameters, return values, limits and other ask tools moved to
+  `docs/reference.md` and `docs/ko/reference.md`.
 
 ## [0.1.1] - 2026-11-22
 

@@ -23,14 +23,14 @@ const ask = (params, ctx) => tool.execute('test', params, undefined, undefined, 
 test('options choose select by default and return the exact answer', async () => {
   const { calls, ctx } = uiContext({ select: 'second' });
   assert.equal(await ask({ question: 'Which?', options: ['first', 'second'] }, ctx), 'answer: second');
-  assert.deepEqual(calls, [['select', 'Which?', ['first', 'second']]]);
+  assert.deepEqual(calls, [['select', 'Which?', ['first', 'second'], { signal: undefined }]]);
 });
 
 test('explicit confirm returns true and false as answers', async () => {
   for (const value of [true, false]) {
     const { calls, ctx } = uiContext({ confirm: value });
     assert.equal(await ask({ question: 'Proceed?', kind: 'confirm' }, ctx), `answer: ${value}`);
-    assert.deepEqual(calls, [['confirm', 'Proceed?', '']]);
+    assert.deepEqual(calls, [['confirm', 'Proceed?', '', { signal: undefined }]]);
   }
 });
 
@@ -38,7 +38,7 @@ test('no options choose input by default, including an empty answer', async () =
   for (const value of ['typed response', '']) {
     const { calls, ctx } = uiContext({ input: value });
     assert.equal(await ask({ question: 'What?' }, ctx), `answer: ${value}`);
-    assert.deepEqual(calls, [['input', 'What?']]);
+    assert.deepEqual(calls, [['input', 'What?', undefined, { signal: undefined }]]);
   }
 });
 
@@ -47,6 +47,17 @@ test('undefined select or input response means cancelled', async () => {
   assert.equal(await ask({ question: 'Which?', options: ['one', 'two'], kind: 'select' }, selected.ctx), 'cancelled');
   const entered = uiContext({ input: undefined });
   assert.equal(await ask({ question: 'What?' }, entered.ctx), 'cancelled');
+});
+
+test('a selection with no options asks for typed text, and an abort closes the dialog', async () => {
+  const typed = uiContext({ input: 'sqlite' });
+  assert.equal(await ask({ question: 'Which?', kind: 'select' }, typed.ctx), 'answer: sqlite');
+  assert.equal(typed.calls[0][0], 'input');
+
+  const run = new AbortController();
+  const ui = { confirm: async (_q, _detail, options) => { assert.equal(options.signal, run.signal); run.abort(); return false; } };
+  const result = await tool.execute('test', { question: 'Proceed?', kind: 'confirm' }, run.signal, undefined, { hasUI: true, ui });
+  assert.equal(result.content[0].text, 'cancelled');
 });
 
 test('without a dialog-capable UI it returns a fallback instead of asking', async () => {

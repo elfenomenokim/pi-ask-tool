@@ -1,12 +1,13 @@
 {
   "name": "pi-ask-tool",
-  "sentence": "A Pi extension that lets an agent ask the user one question mid-task.",
+  "sentence": "Let your Pi agent ask you instead of guessing.",
   "tag": "TYPESCRIPT · PI EXTENSION",
   "terminal": [
-    "$ node docs/demo/ask.mjs",
-    "answer: codex",
-    "answer: false",
-    "cancelled"
+    "> ask me before you decide",
+    "ask: Which database?",
+    "  sqlite",
+    "  postgres",
+    "answer: postgres"
   ],
   "flow": [
     "question + options?",

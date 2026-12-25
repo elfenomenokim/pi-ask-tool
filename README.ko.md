@@ -1,103 +1,71 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/logo.svg" width="96" height="96" alt="말풍선 안에 글줄이 들어 있는 그림">
+<img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/logo.svg" width="96" height="96" alt="pi-ask-tool logo">
 
 # pi-ask-tool
 
-[English](README.md) · TypeScript · Pi 확장
+**Pi 에이전트가 짐작하지 않고 나에게 물어보게 합니다.**
 
+[English](https://github.com/elfenomenokim/pi-ask-tool/blob/main/README.md) · [설치](#설치) · [처음 쓰기](#처음-쓰기) · [참고 문서](https://github.com/elfenomenokim/pi-ask-tool/blob/main/docs/ko/reference.md)
+
+[![npm](https://img.shields.io/npm/v/pi-ask-tool?label=npm)](https://www.npmjs.com/package/pi-ask-tool)
+[![tests](https://github.com/elfenomenokim/pi-ask-tool/actions/workflows/tests.yml/badge.svg)](https://github.com/elfenomenokim/pi-ask-tool/actions/workflows/tests.yml)
 [![license](https://img.shields.io/github/license/elfenomenokim/pi-ask-tool)](https://github.com/elfenomenokim/pi-ask-tool/blob/main/LICENSE)
-
-[설치](#설치) · [빠르게 써 보기](#빠르게-써-보기) · [필요한 이유](#필요한-이유)
 
 </div>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.light.png" width="560" alt="에이전트가 일하다가 결정할 일을 만나면 묻습니다. 사용자는 2~6개 중 하나를 고르거나, 예/아니요로 답하거나, 직접 씁니다. 답은 글로 에이전트에게 돌아갑니다. 물어볼 화면이 없으면 스스로 정하고 무엇을 가정했는지 밝히라고 알려 줍니다.">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/pi-ask-tool/main/docs/diagrams/flow.ko.light.png" width="560" alt="에이전트가 일하다가 결정할 일을 만납니다. 2~6개 중 하나를 고르거나, 예/아니요로 답하거나, 직접 씁니다. 답은 글로 에이전트에게 돌아갑니다. 화면이 없으면 스스로 정하고 무엇을 가정했는지 밝히라고 알려 줍니다.">
   </picture>
 </p>
 
-**Pi 에이전트가 일하다가 사용자에게 질문 하나를 물을 수 있게 해 주는 확장입니다.** Pi에는 질문 창을 띄우는 부품(선택·확인·입력)은 있지만, 에이전트가 직접 부를 수 있는 "질문 도구"는 없습니다. 이 확장이 그 빈 곳을 채웁니다.
+코딩 에이전트는 일하다가 나만 정할 수 있는 문제를 만납니다. [Pi](https://pi.dev)에는 질문 창이 있지만, 에이전트가 바로 부를 수 있는 도구는 켜져 있지 않습니다. 이 작은 확장은 `ask`라는 도구를 더합니다.
 
-- **세 가지 방식:** 선택지 중 하나 고르기, 예/아니오, 직접 입력.
-- **답은 글로 돌아갑니다:** 에이전트가 받은 답을 그대로 이어서 씁니다.
-- **화면이 없을 때도 안전:** 헤드리스로 돌 때는 멈춰서 기다리지 않습니다. 에이전트에게 스스로 정하고 무엇을 가정했는지 밝히라고 알려 줍니다.
+이럴 때 씁니다.
+
+- 어떤 데이터베이스를 쓸지처럼, 선택지 2~6개 가운데 골라 줄 때
+- 에이전트가 어느 쪽으로 가기 전에 예/아니요로 답할 때
+- 릴리스 이름처럼 나만 아는 것을 직접 적어 줄 때
+
+## 왜 쓰나
+
+- **답이 바로 돌아갑니다.** 에이전트는 `answer: postgres`를 받고 하던 일을 이어 갑니다.
+- **화면이 없어도 멈추지 않습니다.** `pi -p`나 백그라운드 작업에서는 스스로 정하고 무엇을 가정했는지 밝히라고 알려 줍니다.
+- **터미널과 RPC 모드에서 모두 동작합니다.** Pi의 기본 질문 창을 쓰기 때문입니다.
+- **전부 읽어 볼 수 있습니다.** 짧은 파일 하나, [`index.ts`](https://github.com/elfenomenokim/pi-ask-tool/blob/main/index.ts)입니다.
+
+질문 여러 개를 한 번에 받거나, 여러 개를 고르거나, 선택지마다 설명이 필요하면 [다른 확장이 더 맞습니다](https://github.com/elfenomenokim/pi-ask-tool/blob/main/docs/ko/reference.md#다른-질문-도구).
 
 ## 설치
+
+[Pi](https://pi.dev)와 Node.js 22.18 이상이 필요합니다.
 
 ```sh
 pi install npm:pi-ask-tool
 ```
 
-파일 하나만 복사해도 됩니다.
+## 처음 쓰기
 
-```sh
-git clone https://github.com/elfenomenokim/pi-ask-tool
-mkdir -p ~/.pi/agent/extensions/ask-tool
-cp pi-ask-tool/index.ts ~/.pi/agent/extensions/ask-tool/index.ts
-```
+1. 아무 폴더에서 `pi`를 실행합니다. 처음이라면 `/login`으로 모델을 연결합니다.
+2. 이렇게 입력합니다. `ask 도구로 계속할지 나에게 예/아니오로 물어봐.`
+3. 메시지 아래에 목록이 뜹니다. 화살표 키로 고르고 Enter를 누릅니다.
+4. 도구 줄에 `answer: ...`가 보이고, 에이전트가 그 답대로 이어 갑니다.
 
-Node 22.18 이상과 `typebox` 패키지가 필요합니다. `pi install`은 `typebox`를 함께
-받고, 파일을 복사한 경우에는 Pi 실행 환경의 `typebox`를 씁니다. macOS(Apple Silicon), Node 22.23.5에서 확인했습니다.
+언제 `ask`를 부를지는 모델이 정합니다. 맡은 일만으로 정할 수 없을 때만 쓰라고 알려 주므로, 대부분의 작업에서는 창이 뜨지 않습니다. 꼭 묻게 하려면 "정하기 전에 나에게 물어봐"라고 하세요.
 
-## 빠르게 써 보기
+## 알아 둘 것
 
-```console
-$ node docs/demo/ask.mjs
-answer: codex
-answer: false
-answer: pi-ask-tool 0.1.0
-no one to ask; proceed with your best judgment and say which assumption you made
-cancelled
-```
+- 질문하는 도구일 뿐, 실행 허가를 막는 장치가 아닙니다. 에이전트는 이 도구를 부르지 않고도 명령을 실행할 수 있습니다.
+- 창은 답할 때까지 기다립니다. 시간 제한도, 기본값도 없습니다.
+- 예/아니요 질문에서 Escape를 누르면 **아니요**가 됩니다. 목록이나 입력 창에서는 `cancelled`가 돌아갑니다.
+- 지우려면 `pi remove npm:pi-ask-tool`.
 
-한 줄이 한 번의 호출입니다. `['cc', 'codex']` 중 `codex` 선택, 확인 거절
-(`answer: false`), 자유 입력 답변, 대화상자 없는 환경에서의 대체 문구, 닫힌
-대화상자의 `cancelled` 순서입니다.
+[변경 기록](https://github.com/elfenomenokim/pi-ask-tool/blob/main/CHANGELOG.md) · [기여하기](https://github.com/elfenomenokim/pi-ask-tool/blob/main/CONTRIBUTING.md) · [보안](https://github.com/elfenomenokim/pi-ask-tool/blob/main/SECURITY.md) · [문제 알리기](https://github.com/elfenomenokim/pi-ask-tool/issues/new/choose)
 
-## 필요한 이유
+---
 
-터미널 질문 도구는 이미 있습니다. [gum](https://github.com/charmbracelet/gum),
-`dialog`, `whiptail`은 stdin/stdout으로 묻습니다. 하지만 Pi 안에서 에이전트는
-자기 터미널이 없어 쓸 수 없습니다. `ask`는 서브프로세스 대신 Pi 내장
-`ctx.ui.select` / `confirm` / `input` 대화상자를 쓰고, 소유자의 답변을 그대로
-텍스트로 돌려줍니다. 대화상자를 띄울 UI가 없으면 정해진 대체 문구를 돌려줍니다.
+에이전트가 엉뚱하게 짐작하는 일이 줄었다면 [별](https://github.com/elfenomenokim/pi-ask-tool) 하나가 다른 Pi 사용자가 찾는 데 도움이 됩니다.
 
-## 참고
-
-| 매개변수 | 종류 | 용도 |
-|---|---|---|
-| `question` | 문자열, 필수 | 소유자에게 보여 줄 질문 |
-| `options` | 문자열 2–6개, 선택 | 선택 대화상자의 보기 |
-| `kind` | `select`, `confirm`, `input` 중 하나, 선택 | 쓸 대화상자. 생략하면 `options`가 있을 때 `select`, 없으면 `input` |
-
-반환값(`content[0].text`):
-
-| 호출 | 반환 |
-|---|---|
-| 답한 선택·입력 | `answer: <값>` |
-| 답한 확인 | `answer: true` 또는 `answer: false` |
-| 닫은 선택·입력 | `cancelled` |
-| 대화상자 없는 환경(`hasUI` 거짓) | `no one to ask; proceed with your best judgment and say which assumption you made` |
-
-맡은 일의 맥락으로 답이 안 나오는 진짜 선택에만 씁니다. 이미 맡은 일을 해도
-되는지 묻는 용도가 아닙니다.
-
-## 한계
-
-- Pi 확장으로만 돕니다. Pi 런타임이 주는 `ctx.ui`를 호출합니다.
-- 선택지는 2–6개입니다. 이 도구의 매개변수 형식이 정한 범위입니다.
-- 대화상자에 도구 차원의 시간 제한은 없습니다. 닫으면 `cancelled`을 돌려줍니다.
-- `confirm` 호출은 `ctx.ui.confirm`에 빈 상세 문자열을 넘깁니다.
-
-## 기여
-
-이슈와 풀 리퀘스트를 환영합니다. 확인할 점은
-[CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 테스트를 돌리고 결과를 보여
-주세요.
-
-## 라이선스
-
-MIT. [LICENSE](LICENSE)를 보세요.
+[MIT 라이선스](https://github.com/elfenomenokim/pi-ask-tool/blob/main/LICENSE)
